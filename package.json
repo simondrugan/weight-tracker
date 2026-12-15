@@ -1,0 +1,10 @@
+{
+  "name": "weight-tracker",
+  "private": true,
+  "type": "module",
+  "description": "Simple weight tracker. Static site: no build step and no dependencies to install.",
+  "scripts": {
+    "start": "node tools/serve.js",
+    "test": "node --test tests/*.test.js"
+  }
+}

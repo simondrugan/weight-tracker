@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weight tracker · Log</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-auth="pending">
+  <header class="site-header">
+    <span class="brand">⚖️ Weight</span>
+    <nav>
+      <a href="log.html" aria-current="page">Log</a>
+      <a href="charts.html">Charts</a>
+    </nav>
+    <button id="sign-out" class="link-button" type="button">Sign out</button>
+  </header>
+
+  <main>
+    <form id="log-form" class="card">
+      <label for="weight">Weight</label>
+      <div class="weight-row">
+        <input id="weight" name="weight" type="number" inputmode="decimal" step="0.1" min="1"
+               autocomplete="off" required>
+        <div class="segmented" role="group" aria-label="Unit">
+          <button type="button" data-unit="kg">kg</button>
+          <button type="button" data-unit="lb">lb</button>
+        </div>
+      </div>
+
+      <label for="date">Date</label>
+      <input id="date" name="date" type="date" required>
+      <p id="date-hint" class="hint" hidden>This day already has a weight. Saving will replace it.</p>
+
+      <button type="submit" class="primary">Save</button>
+      <p id="status" class="status" role="status"></p>
+    </form>
+
+    <section class="card">
+      <h2>Recent</h2>
+      <p class="sub">Tap an entry to change it.</p>
+      <ul id="recent" class="entries"></ul>
+      <a href="charts.html">See charts →</a>
+    </section>
+  </main>
+  <script type="module" src="js/log.js"></script>
+</body>
+</html>
